@@ -1,0 +1,5 @@
+# Prevent Salesforce metadata and .cls files from affecting repository language detection
+.sfdx/** linguist-vendored
+*.cls linguist-vendored linguist-generated=true
+*.trigger linguist-vendored linguist-generated=true
+*.apex linguist-vendored linguist-generated=true
