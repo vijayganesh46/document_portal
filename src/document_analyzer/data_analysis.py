@@ -43,9 +43,29 @@ class DocumentAnalyzer:
             
             self.log.info("Meta-data analysis chain initialized")
 
+            # Groq accounts commonly impose an 8K TPM limit. Keep a representative
+            # portion of the document so metadata/summary extraction remains usable
+            # without exceeding the request size.
+            max_chars = 5000
+            if len(document_text) > max_chars:
+                head_chars = int(max_chars * 0.65)
+                tail_chars = max_chars - head_chars
+                document_text_for_llm = (
+                    document_text[:head_chars]
+                    + "\n\n[... MIDDLE OF DOCUMENT OMITTED FOR TOKEN LIMIT ...]\n\n"
+                    + document_text[-tail_chars:]
+                )
+                self.log.info(
+                    "Document text truncated for model limits",
+                    original_chars=len(document_text),
+                    sent_chars=len(document_text_for_llm),
+                )
+            else:
+                document_text_for_llm = document_text
+
             response = chain.invoke({
                 "format_instructions": self.parser.get_format_instructions(),
-                "document_text": document_text
+                "document_text": document_text_for_llm
             })
 
             self.log.info("Metadata extraction successful", keys=list(response.keys()))
@@ -55,5 +75,4 @@ class DocumentAnalyzer:
         except Exception as e:
             self.log.error("Metadata analysis failed", error=str(e))
             raise DocumentPortalException("Metadata extraction failed",sys)
-        
-    
+

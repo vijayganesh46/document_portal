@@ -28,3 +28,9 @@ docx2txt==0.9
 ipykernel==6.30.0
 streamlit==1.47.1
 pytest==8.4.1
+requests==2.32.4
+pandas==2.3.1
+PyYAML==6.0.2
+langchain-text-splitters==0.3.9
+Jinja2==3.1.6
+pypdf==6.6.2

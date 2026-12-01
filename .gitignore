@@ -2,8 +2,14 @@ env
 .env
 document_portal.egg-info
 venv/
+.venv/
 __pycache__/
 logs/
 *.pyc
 archive/
 data/
+faiss_index/
+uvicorn_error.log
+.sfdx/
+push_to_github.bat
+cleanup_github.bat

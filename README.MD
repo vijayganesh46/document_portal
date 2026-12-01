@@ -111,8 +111,8 @@ document-portal/
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/document-portal.git
-cd document-portal
+git clone https://github.com/vijayganesh46/document_portal.git
+cd document_portal
 ```
 
 ### 2️⃣ Create Virtual Environment
@@ -130,14 +130,15 @@ pip install -r requirements.txt
 
 ### 4️⃣ Environment Variables
 
-Create a `.env` file:
+Copy `.env.example` to `.env`, then add the local API keys:
 
 ```env
-MODEL_PATH=models/
-FAISS_INDEX_PATH=faiss_index/
-DATA_PATH=data/
-LOG_LEVEL=INFO
+GOOGLE_API_KEY=your_google_api_key
+GROQ_API_KEY=your_groq_api_key
+LLM_PROVIDER=groq
 ```
+
+Keep `.env` private; it is ignored by Git.
 
 ### 5️⃣ Run Backend API
 
@@ -200,4 +201,45 @@ B.Tech – Computer Science & Engineering
 Lendi Institute of Engineering and Technology
 
 ---
+
+## 🏗️ Architecture
+
+- **Streamlit UI** provides document upload and interactive workflows.
+- **FastAPI** exposes document analysis, comparison, and RAG endpoints.
+- **PyMuPDF/pypdf** extract text from uploaded PDFs and supported documents.
+- **Groq** supplies the configured chat/comparison language model.
+- **Google Generative AI** supplies document embeddings.
+- **FAISS** stores and retrieves document chunks for semantic search.
+- **LangChain** builds the structured analysis and RAG chains.
+
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/health` | Backend health check |
+| `POST` | `/analyze` | Extract metadata and summarize a PDF |
+| `POST` | `/compare` | Perform page-wise comparison of two PDFs |
+| `POST` | `/chat/index` | Upload documents and build a FAISS session index |
+| `POST` | `/chat/query` | Ask a question against an indexed session |
+
+API documentation is available at `http://127.0.0.1:8000/docs`.
+
+## 🪟 Windows Quick Start
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+
+Copy-Item .env.example .env
+# Add valid GOOGLE_API_KEY and GROQ_API_KEY values to .env
+
+python -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Start Streamlit in a second terminal:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run streamlit_ui.py --server.address 127.0.0.1 --server.port 8501
+```
 

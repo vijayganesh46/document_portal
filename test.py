@@ -138,57 +138,21 @@
 #     # Run the test
 #     test_conversational_rag_on_pdf(pdf_path, question)
 ## testing for multidoc chat
-import sys
-from pathlib import Path
-from src.multi_document_chat.data_ingestion import DocumentIngestor
-from src.multi_document_chat.retrieval import ConversationalRAG
+# Obsolete test module: src.multi_document_chat is not part of this project.
 
-def test_document_ingestion_and_rag():
-    try:
-        test_files = [
-            "C:\\Users\\pc\\document_portal\\data\\multi_doc_chat\\glovenlp.pdf",
-            "C:\\Users\\pc\\document_portal\\data\\multi_doc_chat\\Long_Report_V1.pdf",
-            "C:\\Users\\pc\\document_portal\\data\\multi_doc_chat\\Wipro Milestone_1 Questions.docx"
-        ]
-        
-        uploaded_files = []
-        
-        for file_path in test_files:
-            if Path(file_path).exists():
-                uploaded_files.append(open(file_path, "rb"))
-            else:
-                print(f"File does not exist: {file_path}")
-                
-        if not uploaded_files:
-            print("No valid files to upload.")
-            sys.exit(1)
-            
-        ingestor = DocumentIngestor()
-        
-        retriever = ingestor.ingest_files(uploaded_files)
-        
-        for f in uploaded_files:
-            f.close()
-                
-        session_id = "test_multi_doc_chat"
-        
-        rag = ConversationalRAG(session_id=session_id, retriever=retriever)
-        
-        question = "complextiy of the model is?"
-        
-        answer=rag.invoke(question)
-        
-        print("\n Question:", question)
-        
-        print("Answer:", answer)
-        
-        if not uploaded_files:
-            print("No valid files to upload.")
-            sys.exit(1)
-            
-    except Exception as e:
-        print(f"Test failed: {str(e)}")
-        sys.exit(1)
-        
-if __name__ == "__main__":
-    test_document_ingestion_and_rag()
+# FastAPI application smoke test.
+# Run with: pytest -q test.py
+import os
+
+
+def test_api_health_and_imports():
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+    from fastapi.testclient import TestClient
+    from api.main import app
+
+    client = TestClient(app)
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "service": "document-portal"}
