@@ -196,7 +196,7 @@ streamlit run streamlit_ui.py
 
 ## 👤 Author
 
-**PAKKI BHARGAVA SHANMUKA SAI**
+**P VIJAY GANESH VARMA**
 B.Tech – Computer Science & Engineering
 Lendi Institute of Engineering and Technology
 
